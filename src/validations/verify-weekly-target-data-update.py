@@ -17,7 +17,7 @@ REQUIRED_FILES = (
 ARCHIVE_PATTERN = re.compile(
     r"auxiliary-data/archived-delay-data/weekly-reporting-delays-by-province-([^/]*)\.csv"
 )
-TITLE_PREFIX = "[weekly data update]"
+TITLE_PHRASE = "weekly data update"
 
 
 def is_archive_date(value):
@@ -48,7 +48,7 @@ def main():
         for path, status in changes.items()
         if status == "A" and (match := ARCHIVE_PATTERN.fullmatch(path))
     ]
-    if not (pull_request["title"].casefold().startswith(TITLE_PREFIX) or archive_candidates):
+    if TITLE_PHRASE not in pull_request["title"].casefold() and not archive_candidates:
         print("Weekly data update validation does not apply to this pull request.")
         return 0
 
