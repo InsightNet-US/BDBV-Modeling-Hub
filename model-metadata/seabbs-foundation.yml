@@ -1,0 +1,19 @@
+team_name: seabbs
+team_abbr: seabbs
+model_name: Fine-tuned time series foundation model
+model_abbr: foundation
+model_contributors:
+- name: Sam Abbott
+  affiliation: London School of Hygiene & Tropical Medicine
+  orcid: 0000-0001-8057-8037
+  email: sam.abbott@lshtm.ac.uk
+license: CC-BY-4.0
+model_details:
+  data_inputs: The hub's daily onsets by release (observed plus imputed) for the country, provinces and health zones.
+  methods: Chronos-2 fine-tuned on outbreaks simulated with PyRenew and epinowcast-style models of surveillance biases (reporting delays, day-of-week effects, revisions), forecasting all places jointly.
+  methods_long: 'Chronos-2 (Ansari et al. 2025, arXiv:2510.15821) with a LoRA adapter fine-tuned on synthetic outbreaks. The outbreaks are simulated with renewal processes (PyRenew) and epinowcast-style models of surveillance biases: reporting delays, day-of-week effects, revisions and other reporting artefacts. The model forecasts the country, provinces and health zones jointly from the hub''s releases laid out by onset day and release lag, and is not fitted to these data. Sample trajectories join its quantiles with a copula. Described in the paper ''Fine-tuning a time series foundation model on synthetic infectious disease surveillance data'' (https://samabbott.co.uk/bdbv-hub-modelling/paper/).'
+website_url: https://samabbott.co.uk/bdbv-hub-modelling/
+repo_url: https://github.com/seabbs/bdbv-hub-modelling
+team_funding: This study is funded by the National Institute for Health and Care Research (NIHR) Health Protection Research Unit in Health Analytics & Modelling, a partnership between the UK Health Security Agency, Imperial College London and the London School of Hygiene & Tropical Medicine (grant code NIHR207404). The views expressed are those of the author(s) and not necessarily those of the NIHR, UK Health Security Agency or the Department of Health and Social Care.
+citation: 'Fine-tuning a time series foundation model on synthetic infectious disease surveillance data. https://samabbott.co.uk/bdbv-hub-modelling/paper/'
+ensemble_of_hub_models: false
