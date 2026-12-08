@@ -1,0 +1,26 @@
+# model-metadata/KIMIA-KFDA.yml
+
+team_name: "KIMIA"
+team_abbr: "KIMIA"
+model_name: "Kalman data assimilation of Rt"
+model_abbr: "KFDA"
+model_version: "1.0"
+model_contributors:
+  - name: "Freddy BANGELESA"
+    affiliation: "KSPH Initiative for Modelling, Innovation and Data Analysis (KIMIA), Kinshasa School of Public Health, University of Kinshasa"
+    email: "kimia.espk@unikin.ac.cd"
+  - name: "Héritier YALUNGU"
+    affiliation: "KSPH Initiative for Modelling, Innovation and Data Analysis (KIMIA), Kinshasa School of Public Health, University of Kinshasa"
+    email: "kimia.espk@unikin.ac.cd"
+  - name: "Jacques KANKU"
+    affiliation: "KSPH Initiative for Modelling, Innovation and Data Analysis (KIMIA), Kinshasa School of Public Health, University of Kinshasa"
+    email: "kimia.espk@unikin.ac.cd"
+license: "CC-BY-4.0"
+designated_model: true
+ensemble_of_models: false
+ensemble_of_hub_models: false
+team_funding: "Gates Foundation."
+model_details:
+  data_inputs: "Weekly confirmed Ebola cases by health province and release date (reporting triangle from the hub time series). Reporting delays are estimated from consecutive releases at most 10 days apart. No other data sources."
+  methods: "Chain-ladder reporting shares feed an ensemble Kalman filter on log reproduction number and weekly infections, forecast 4 weeks ahead."
+  methods_long: "Each province is modelled separately. Completion factors come from consecutive data releases (at most 10 days apart), up to age 12 weeks, and give the share of each week reported at each age. A 300-member ensemble Kalman filter tracks the log reproduction number and weekly infections, using a renewal process with a placeholder generation interval (0.5, 0.35, 0.15 for lags 1 to 3 weeks), a random walk on log Rt (SD 0.03 per week), process noise on log infections (SD 0.15), and a negative binomial observation model (overdispersion 10). Unreported cells are skipped, not treated as zero. Forecasts propagate the ensemble 4 weeks ahead; each hub sample is one ensemble member, so a sample number is one joint trajectory across weeks. The country forecast is the sum of province samples matched by sample number. Spatial correlation between provinces is not modelled."
