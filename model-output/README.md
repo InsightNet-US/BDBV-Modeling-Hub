@@ -122,7 +122,7 @@ Values in the `target_end_date` column must be a date in the ISO format
 and must be a Saturday, the last day of the epi week (Sunday to Saturday) that the row refers to.
 
 - For `wk inc confirmed cases`, estimates may cover any epi week from the start of the outbreak (`2026-02-14`) through three weeks after `reference_date`. Teams may submit a subset of those dates.
-- For `wk R_t`, set `target_end_date` equal to `reference_date` on every row. Submit one predictive distribution at **horizon 0** per location and `forecast_date`. The 23 quantile rows describe that single weekly estimate.
+- For `wk R_t`, estimates may cover any epi week from the start of the outbreak (`2026-02-14`) through the `reference_date`. Teams may submit a subset of those dates.
 
 ### `location`
 
