@@ -1,0 +1,35 @@
+team_name: "KIMIA"
+team_abbr: "KIMIA"
+model_name: "Renewal nowcast and damped forecast"
+model_abbr: "renewal"
+model_version: "1.0"
+model_contributors:
+  - name: "Héritier YALUNGU"
+    affiliation: "KSPH Initiative for Modelling, Innovation and Data Analysis (KIMIA), Kinshasa School of Public Health, University of Kinshasa"
+    email: "kimia.espk@unikin.ac.cd"
+  - name: "Freddy BANGELESA"
+    affiliation: "KSPH Initiative for Modelling, Innovation and Data Analysis (KIMIA), Kinshasa School of Public Health, University of Kinshasa"
+    email: "kimia.espk@unikin.ac.cd"
+  - name: "Jacques KANKU"
+    affiliation: "KSPH Initiative for Modelling, Innovation and Data Analysis (KIMIA), Kinshasa School of Public Health, University of Kinshasa"
+    email: "kimia.espk@unikin.ac.cd"
+license: "CC-BY-4.0"
+designated_model: true
+ensemble_of_hub_models: false
+model_details:
+  data_inputs: "Line list of confirmed BVD cases (onset and first-seen report dates) and linked infector-infectee pairs (serial interval)."
+  methods: "Joint nowcast of onsets by report delay and renewal-equation Rt (epinowcast) by area; forecast with log Rt damped towards 1 (half-life one week)."
+  methods_long: >-
+    Confirmed cases are modelled by symptom-onset date per area (country, provinces and the health
+    zones of each province) with epinowcast: a lognormal onset-to-report delay with a day-of-week
+    effect, a negative-binomial observation model, and expected onsets from the renewal equation with
+    a generation-time kernel estimated from linked pairs (censoring- and truncation-aware Bayesian
+    fit). Log Rt follows a weekly random walk. Each sample trajectory is one posterior draw: the nowcast
+    of the final onset counts up to the data cut-off, then forward simulation of the same draw with log
+    Rt relaxing towards 1 (half-life one week), summed by Sunday-to-Saturday epiweek. Cases without an
+    onset date are not modelled; where they exceed 2% of an area's reported cases the counts are scaled
+    up accordingly. The wk R_t target is the mean daily Rt of the reference week per draw; after the data
+    cut-off it is pulled towards 1 by the damping. In a hindcast on 16 weekly data vintages (Aug-Dec
+    2026, country and provinces) the onset-week samples did not beat a re-implementation of the hub
+    baseline: relative WIS 0.92 (country) and 1.18 (provinces) for the nowcast weeks, 1.31 and 1.29 for
+    horizons 1-3, with intervals that were too narrow.
