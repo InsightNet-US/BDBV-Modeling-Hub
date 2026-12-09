@@ -16,6 +16,7 @@ model_contributors:
 license: "CC-BY-4.0"
 designated_model: true
 ensemble_of_hub_models: false
+team_funding: "Gates Foundation."
 model_details:
   data_inputs: "Line list of confirmed BVD cases (onset and first-seen report dates) and linked infector-infectee pairs (serial interval)."
   methods: "Joint nowcast of onsets by report delay and renewal-equation Rt (epinowcast) by area; forecast with log Rt damped towards 1 (half-life one week)."
