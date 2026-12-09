@@ -15,5 +15,5 @@ model_details:
 website_url: https://samabbott.co.uk/bdbv-hub-modelling/
 repo_url: https://github.com/seabbs/bdbv-hub-modelling
 team_funding: This study is funded by the National Institute for Health and Care Research (NIHR) Health Protection Research Unit in Health Analytics & Modelling, a partnership between the UK Health Security Agency, Imperial College London and the London School of Hygiene & Tropical Medicine (grant code NIHR207404). The views expressed are those of the author(s) and not necessarily those of the NIHR, UK Health Security Agency or the Department of Health and Social Care.
-citation: 'Fine-tuning a time series foundation model on synthetic infectious disease surveillance data. https://samabbott.co.uk/bdbv-hub-modelling/paper/'
+citation: Fine-tuning a time series foundation model on synthetic infectious disease surveillance data. https://samabbott.co.uk/bdbv-hub-modelling/paper/
 ensemble_of_hub_models: false
