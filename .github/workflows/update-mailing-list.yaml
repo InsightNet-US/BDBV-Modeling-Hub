@@ -40,7 +40,7 @@ jobs:
       - name: Open a pull request if the list changed
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.WEEKLY_DATE_ADVANCE_PAT }}
           base: main
           branch: auto/update-mailing-list
           add-paths: auxiliary-data/mailing-list.txt
