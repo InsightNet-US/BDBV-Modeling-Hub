@@ -19,10 +19,12 @@ ensemble_of_hub_models: false
 team_funding: "Gates Foundation."
 model_details:
   data_inputs: "Line list of confirmed BVD cases (onset and first-seen report dates) and linked infector-infectee pairs (serial interval)."
-  methods: "Joint nowcast of onsets by report delay and renewal-equation Rt (epinowcast) by area; forecast with log Rt damped towards 1 (half-life one week)."
+  methods: "Joint nowcast of onsets by time-varying report delay and renewal-equation Rt (epinowcast) by area; forecast with log Rt damped towards 1 (half-life one week)."
   methods_long: >-
     Confirmed cases are modelled by symptom-onset date per area (country, provinces and the health
-    zones of each province) with epinowcast: a lognormal onset-to-report delay with a day-of-week
+    zones of each province) with epinowcast: a lognormal onset-to-report delay whose log mean and log
+    SD follow a weekly random walk (half-normal prior of scale 0.1 on its step SD; since the reference
+    date 19 Dec 2026, before which the delay was fixed over the fit window), with a day-of-week
     effect, a negative-binomial observation model, and expected onsets from the renewal equation with
     a generation-time kernel estimated from linked pairs (censoring- and truncation-aware Bayesian
     fit). Log Rt follows a weekly random walk. Each sample trajectory is one posterior draw: the nowcast
@@ -33,4 +35,9 @@ model_details:
     cut-off it is pulled towards 1 by the damping. In a hindcast on 16 weekly data vintages (Aug-Dec
     2026, country and provinces) the onset-week samples did not beat a re-implementation of the hub
     baseline: relative WIS 0.92 (country) and 1.18 (provinces) for the nowcast weeks, 1.31 and 1.29 for
-    horizons 1-3, with intervals that were too narrow.
+    horizons 1-3, with intervals that were too narrow. With the time-varying delay, a refit of the
+    same hindcast gave 0.69 (country) and 0.81 (provinces) for the nowcast weeks and 1.19 and 0.99 for
+    horizons 0-3, against 1.06, 0.96, 1.59 and 1.18 for the fixed delay on the same origins (the
+    provincial improvement over the fixed delay was 0.85 and 0.84, both with 90% intervals below 1).
+    The zones, refitted with the time-varying delay only (11 origins), gave 0.74 for the nowcast weeks
+    and 0.95 for horizons 0-3. The fixed delay is fitted every week as an unsubmitted control.
