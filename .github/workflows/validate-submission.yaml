@@ -68,8 +68,11 @@ jobs:
           GITHUB_PAT: ${{ github.token }}
         with:
           cache: always
+          # github::reichlab/zoltr is temporary: hubData requires zoltr, which CRAN
+          # archived on 2026-12-18. Remove once hubData drops it (hubverse-org/hubData#173).
           packages: |
             any::hubValidations
+            github::reichlab/zoltr
             any::sessioninfo
             any::gh
             any::jsonlite
