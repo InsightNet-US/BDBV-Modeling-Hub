@@ -114,12 +114,10 @@ Optionally, you may validate a model metadata file locally before submitting it 
 
 1. Create a fork of the `*[insert hub name]*` repository and then clone the fork to your computer.
 2. Create a draft of the model metadata file for your model and place it in the `model-metadata` folder of this clone.
-3. Install the hubValidations package for R by running the following commands from within an R session:
+3. Install the hubValidations package for R by running the following command from within an R session:
 ``` r
-remotes::install_github("reichlab/zoltr")
 remotes::install_github("hubverse-org/hubValidations")
 ```
-   The first line is a temporary workaround: hubValidations depends on hubData, which still requires the `zoltr` package, and `zoltr` was removed from CRAN in December 2026. Installing it from GitHub first lets hubValidations install. It will no longer be needed once hubData drops `zoltr` ([hubverse-org/hubData#173](https://github.com/hubverse-org/hubData/issues/173)).
 4. Validate your draft metadata file by running the following command in an R session:
 ``` r
 hubValidations::validate_model_metadata(
