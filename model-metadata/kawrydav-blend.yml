@@ -1,0 +1,18 @@
+team_name: "David Kawrykow"
+team_abbr: "kawrydav"
+model_name: "Nowcast with situation reports and travel"
+model_abbr: "blend"
+model_contributors: [
+  {
+    "name": "David Kawrykow",
+    "affiliation": "Independent",
+    "email": "kawrydav@gmail.com"
+  }
+]
+repo_url: "https://github.com/kawrydav/ebola-locale-models"
+license: "CC-BY-4.0"
+model_details:
+  data_inputs: "Hub target data (all releases) and case-level reporting delays; national total of confirmed cases in INSP's daily situation reports; road travel times (OSRM/OpenStreetMap), relocations between health zones (Flowminder) and population (WorldPop) as compiled by INRB and partners."
+  methods: "Reporting-delay nowcast with a random walk level, moved half way to the level in INSP's daily reports; flat forecast; chances of cases in unaffected zones from travel and nearby cases."
+  methods_long: "Nowcast: the share of cases already known by age of the onset week is learned from the growth between weekly updates, rebuilt from the delay of every case, with recent updates counting most and provinces pulled to the country. The completed numbers are smoothed with a random walk on the log scale. The level of the newest three weeks and of the forecast is then moved half way (geometric mean) to the level suggested by the cases reported in INSP's daily situation reports in the last three weeks. Forecast: the random walk continues without a trend; in West Africa 2014-15 and Kivu 2018-20 only about 10% of a recent rise or fall continued. A province's missing and future cases are shared at random among its health zones by their recent cases. Zones in affected provinces without any case so far get a chance of a first case from the cases in other zones weighted by road travel time and relocations, population, a factor per province, and how often new zones appeared recently. Zones without cases for 10 weeks get a chance of a return from the length of the quiet time and cases nearby. Trajectories are sampled separately for the country, provinces and zones, so they do not add up exactly. Model choices were made on a backtest with few rounds. Developed with the help of an AI assistant."
+ensemble_of_hub_models: false
